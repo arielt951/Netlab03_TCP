@@ -1,0 +1,16 @@
+# Lab instructions
+Lab_03.pdf
+class3.pdf
+
+# Visual Studio / Build files
+Debug/
+Release/
+x64/
+.vs/
+*.user
+*.suo
+
+# Large external libraries (do not change)
+boost_1_83_0/
+WpdPack_4_1_2/
+pthreads-w32-2-9-1-release/
