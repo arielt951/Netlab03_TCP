@@ -4,7 +4,7 @@
 	NETLAB_L4_TCP_DEBUG
 	Define in order to printout the L4_TCP packets for debug.
 */
-//#define NETLAB_L4_TCP_DEBUG
+#define NETLAB_L4_TCP_DEBUG
 
 /*
 	NETLAB_NO_REASS_MBUF
@@ -287,7 +287,7 @@ public:
 
 	// Constructor
 	tcpcb(inet_os& inet)
-		: inpcb_impl(inet), seg_next(nullptr), seg_prev(nullptr), t_state(0),
+		: inpcb_impl(inet), seg_next(reinterpret_cast<struct tcpiphdr*>(this)), seg_prev(reinterpret_cast<struct tcpiphdr*>(this)), t_state(0),
 		t_rxtshift(0), t_rxtcur(0), t_dupacks(0), t_maxseg(0), t_force(0),
 		t_flags(0), t_template(nullptr), t_inpcb(dynamic_cast<inpcb_impl*>(this)),
 		snd_una(0), snd_nxt(0), snd_up(0), snd_wl1(0), snd_wl2(0), iss(0), snd_wnd(0),
@@ -305,7 +305,7 @@ public:
 			* head - The head.
 	*/
 	tcpcb(socket& so, inpcb_impl& head)
-		: inpcb_impl(so, head), seg_next(nullptr), seg_prev(nullptr), t_state(0),
+		: inpcb_impl(so, head), seg_next(reinterpret_cast<struct tcpiphdr*>(this)), seg_prev(reinterpret_cast<struct tcpiphdr*>(this)), t_state(0),
 		t_rxtshift(0), t_rxtcur(0), t_dupacks(0), t_maxseg(0), t_force(0),
 		t_flags(0), t_template(nullptr), t_inpcb(dynamic_cast<inpcb_impl*>(this)),
 		snd_una(0), snd_nxt(0), snd_up(0), snd_wl1(0), snd_wl2(0), iss(0), snd_wnd(0),

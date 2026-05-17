@@ -1,0 +1,489 @@
+Advanced Lab in Computer 
+Communications
+Meeting 3 – TCP Protocol
+Instructor: Dr. Tom Mahler
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+1
+Lab System Design
+ICMP
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+2
+Lab System Design
+ICMP
+Lab 1
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+3
+Lab System Design
+ICMP
+Lab 2
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+4
+Orientation
+◼
+We now look at the 
+transport layer:
+Application
+Layer
+Network
+Layer
+Link Layer
+IP
+ARP
+Hardware
+Interface
+RARP
+Media
+ICMP
+IGMP
+Transport
+Layer
+TCP
+UDP
+User
+Process
+User
+Process
+User
+Process
+User
+Process
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+5
+Orientation
+◼
+The transport layer 
+protocols are end-to-end 
+protocols.
+◼
+They are only implemented 
+at the hosts.
+Application
+Transport
+Network
+HOST
+Data Link
+Data Link
+Data Link
+Network
+Application
+Transport
+Network
+HOST
+Data Link
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+6
+Transport Protocols on the Internet
+UDP - User Datagram Protocol
+◼
+Unreliable, connectionless.
+◼
+Simple.
+◼
+Unicast and multicast.
+◼
+Useful only for a few 
+applications, e.g., multimedia 
+applications.
+◼
+Used a lot for services:
+❑
+Network management 
+(SNMP), routing (RIP), naming 
+(DNS), etc.
+TCP - Transmission Control 
+Protocol
+◼
+Reliable, connection-oriented.
+◼
+Complex.
+◼
+Only unicast.
+◼
+Used for most Internet 
+applications:
+❑
+Web (http), email (smtp), file 
+transfer (ftp), terminal (telnet), 
+etc. 
+◼
+ The Internet supports 2 transport protocols:
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+7
+UDP - User Datagram Protocol 
+◼
+UDP supports unreliable transmissions of datagrams.
+◼
+UDP merely extends the host-to-to-host delivery service of the IP datagram to an application-
+to-application service.
+◼
+The only thing that UDP adds is multiplexing and demultiplexing.
+UDP
+IP
+IP
+IP
+IP
+IP
+UDP
+Applications
+Applications
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+8
+UDP - User Datagram Protocol 
+◼
+Port numbers identify sending and receiving applications (processes). 
+❑
+Maximum port number is 216−1 = 65,535
+◼
+Message Length is at least 8 bytes (i.e., the data field can be empty) and at most 65,535.
+◼
+Checksum is for the header (of UDP and some of the IP header fields).
+IP header
+UDP header
+UDP data
+UDP message length
+Checksum
+DATA
+20 bytes
+8 bytes
+0
+     15  16
+      31
+Source Port Number
+Destination Port Number
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+9
+Port Numbers 
+◼
+UDP (and TCP) uses port numbers to identify applications.
+◼
+A globally unique address at the transport layer (UDP and TCP) is a tuple
+<IP address, port number>.
+◼
+There are 65,535 UDP ports per host.
+IP
+TCP
+UDP
+User
+Process
+Demultiplex
+based on
+Protocol field in IP
+header
+User
+Process
+User
+Process
+User
+Process
+User
+Process
+User
+Process
+Demultiplex
+based on
+port number
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+10
+Port Numbers 
+◼
+UDP (and TCP) uses port numbers to identify applications.
+◼
+A globally unique address at the transport layer (UDP and TCP) is a tuple
+<IP address, port number>.
+◼
+There are 65,535 UDP ports per host.
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+11
+Port Numbers 
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+12
+13
+Data
+Destination port number
+selects the process
+Port Numbers 
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+13
+◼Both TCP and UDP use port numbers to pass to the upper layers.
+◼Port numbers have the following ranges:
+❑0-1023 also called well-known ports, regulated by IANA (20&21 FTP, 22 SSH, 53 DNS).
+❑Numbers from 255-1023 are assigned to marketable applications. 
+❑1024 through 49151 are registered ports that are not regulated.
+❑49152 through 65535 are Dynamic and/or Private Ports.
+Some Well-Known TCP Ports
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+14
+◼Both TCP and UDP use port numbers to pass to the upper layers.
+◼Port numbers have the following ranges:
+❑0-1023 also called well-known ports, regulated by IANA (20&21 FTP, 22 SSH, 53 DNS).
+❑Numbers from 255-1023 are assigned to marketable applications. 
+❑1024 through 49151 are registered ports that are not regulated.
+❑49152 through 65535 are Dynamic and/or Private Ports.
+Some Well-Known TCP Ports
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+15
+◼Both TCP and UDP use port numbers to pass to the upper layers.
+◼Port numbers have the following ranges:
+❑0-1023 also called well-known ports, regulated by IANA (20&21 FTP, 22 SSH, 53 DNS).
+❑Numbers from 255-1023 are assigned to marketable applications. 
+❑1024 through 49151 are registered ports that are not regulated.
+❑49152 through 65535 are Dynamic and/or Private Ports.
+9 
+Discard 
+Discard all incoming data port
+ 
+7 
+Echo 
+Echo
+ 19 
+Chargen 
+Exchange streams of data port
+ 20 
+FTP-Data 
+File transfer data port
+ 21 
+FTP-CMD 
+File transfer command port
+ 23 
+Telnet 
+Telnet remote login port
+ 25 
+SMTP 
+Simple Mail Transfer Protocol port
+ 53 
+DOMAIN 
+Domain Name Service
+ 79 
+Finger 
+Obtains information about active users
+ 80 
+HTTP 
+Hypertext Transfer Protocol port
+ 88 
+Kerberos 
+Authentication Protocol
+ 110 
+POP3 
+PC Mail retrieval service port
+ 119 
+NNTP 
+Network news access port
+ 161 
+SMTP 
+Network Management
+ 179 
+BGP 
+Border Gateway Protocol
+ 513 
+Rlogin 
+Remote Login In
+Port 
+Application 
+ Description
+Some Well-Known TCP Ports
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+16
+TCP segment structure
+source port #
+dest port #
+32 bits
+application
+data 
+(variable length)
+sequence #
+acknowledgment #
+rcvr window size
+ptr urgent data
+checksum
+F
+S
+R
+P
+A
+U
+head
+len
+not
+used
+Options (variable length)
+URG: urgent data 
+(generally, not used)
+ACK: ACK # valid
+PSH: push data now
+generally, not used)
+RST, SYN, FIN:
+connection estab
+(setup, teardown
+commands)
+# bytes 
+rcvr willing
+to accept
+counting
+by bytes 
+of data
+(not segments!)
+Internet
+checksum
+(as in UDP)
+hdr length in 
+32-bit words
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+17
+TCP – ACKs and Sequence #s
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+18
+◼SNs facilitate the detection of lost packets and in-order 
+communication.
+❑Sequence numbers- Count bytes, not packets. 
+◼ACKs- contain the next SN that a host wants to receive
+❑Example: The acknowledgment for a segment with sequence numbers
+0-1500 is AckNo=1501
+TCP sequence # (SN) and ACK (AN)
+◼
+SN: byte stream “number” of the first byte in 
+the segment’s data
+◼
+AN: SN of next byte expected from the 
+other side (cumulative ACK)
+◼
+Qn: how does the receiver handle out-of-
+order segments?
+❑Puts them in the receive buffer but does 
+not acknowledge them
+Host A
+Host B
+time
+host A 
+sends
+100 data 
+bytes
+host ACKs
+receipt 
+of data,  
+sends no data
+WHY?
+host B 
+ACKs 100
+bytes 
+and sends
+50 data 
+bytes
+simple data transfer scenario 
+(sometime after conn. setup)
+Dr. Tom Mahler 
+(tommahle@tauex.tau.ac.il)
+19
+TCP – Connection Setup: 3-Way 
+Handshake
+Host A
+Host B
+API:
+listen()
+Accept()
+API:
+connect()
+TCP – Connection Termination
+21
+◼The objective of closure handshake: each 
+side can release resources and remove 
+state about the connection
+❑Close the socket
+◼API: close(s); shutdown(s, how);
+◼TCP allows close communication in each 
+direction independently
+◼Either side can (and should) close its 
+sends
+◼Usually: use close(), which results in 
+close() o n the other side.
+client
+server
+initial 
+close
+release 
+resource?
+Close
+release 
+resource
+Close
+release 
+resource
+TCP State Description
+22
+CLOSED
+Disconnected
+LISTEN
+Waiting for incoming connection
+SYN_RCVD
+Connection request received
+SYN_SENT
+Connection request sent
+ESTABLISHED
+Connection ready for data transport
+CLOSE_WAIT
+Connection closed by peer
+LAST_ACK
+Connection closed by peer, closed locally, await ACK
+FIN_WAIT_1
+Connection closed locally
+FIN_WAIT_2
+Connection closed locally and ACK’d
+CLOSING
+Connection closed by both sides simultaneously
+TIME_WAIT
+Wait for network to discard related packets
+TCP State Transition Diagram
+23
+CLOSED
+CLOSED
+ESTABLISHED
+LISTEN
+SYN_RCVD
+SYN_SENT
+FIN_WAIT_1
+FIN_WAIT_2
+CLOSING
+TIME_WAIT
+CLOSE_WAIT
+LAST_ACK
+Passive open
+Close/FIN
+ACK
+SYN/SYN + ACK
+Active open/
+SYN
+Close
+Close
+SYN/SYN + ACK
+Timeout 
+FIN + 
+ACK/ACK
+SYN + 
+ACK/ACK
+Send/SYN
+ACK
+ACK
+ACK
+FIN/ACK
+Close/
+FIN
+FIN/ACK
+FIN/ACK
+Close/FIN
